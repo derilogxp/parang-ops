@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npx vite *)",
+      "PowerShell($r = Test-NetConnection -ComputerName localhost -Port 5432 -InformationLevel Quiet -WarningAction SilentlyContinue; \"postgres_reachable=$r\")",
+      "Bash(npx prisma *)",
+      "PowerShell(Get-Process -Id 12004 -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime | Format-List; Stop-Process -Id 12004 -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; $r = Test-NetConnection -ComputerName localhost -Port 4000 -InformationLevel Quiet -WarningAction SilentlyContinue; \"port4000_still_up=$r\")",
+      "PowerShell(Get-NetTCPConnection -LocalPort 4000 -State Listen | ForEach-Object { $p = Get-Process -Id $_.OwningProcess; [PSCustomObject]@{ PID=$p.Id; Name=$p.ProcessName; Path=$p.Path } } | Format-List)",
+      "PowerShell(Stop-Process -Id 32716 -Force -ErrorAction SilentlyContinue; Stop-Process -Id 17972 -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; $r = Test-NetConnection -ComputerName localhost -Port 4000 -InformationLevel Quiet -WarningAction SilentlyContinue; \"port4000_still_up=$r\")",
+      "Bash(echo \"exit=$?\")",
+      "Bash(curl -s http://localhost:4000/health)",
+      "Bash(curl -s \"http://localhost:4000/api/repacked-items?limit=3\")",
+      "Bash(curl -s http://localhost:4000/api/repacked-items/filter-options)",
+      "Bash(curl -s \"http://localhost:4000/api/ingredients?limit=3\")",
+      "Bash(node -e \"let d='';process.stdin.on\\('data',c=>d+=c\\).on\\('end',\\(\\)=>{const j=JSON.parse\\(d\\);console.log\\(j.items.map\\(i=>\\({id:i.id,nama:i.namaBahan,satuan:i.satuan,stok:i.stok,hargaBeli:i.hargaBeli}\\)\\)\\)}\\)\")",
+      "Bash(node -e \"let d='';process.stdin.on\\('data',c=>d+=c\\).on\\('end',\\(\\)=>{const i=JSON.parse\\(d\\).items[0];console.log\\('restored:',i.stok,i.satuan,'hargaBeli',i.hargaBeli\\)}\\)\")",
+      "Bash(curl -s \"http://localhost:4000/api/repacked-items\")",
+      "Bash(rm -f /tmp/smoke_id.txt /tmp/smoke_run.txt)",
+      "PowerShell(foreach \\($p in 4000,5432,5173\\) { $r = Test-NetConnection -ComputerName localhost -Port $p -InformationLevel Quiet -WarningAction SilentlyContinue; \"port ${p}: $r\" })",
+      "Bash(grep -vE \"Update available|npm i |major-version|^│|^└|^┌|^$\")"
+    ]
+  }
+}
