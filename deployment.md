@@ -129,7 +129,10 @@ NODE_ENV=production
 ```bash
 cd /var/www/parang-ops/backend
 
-# Install dependensi
+# Pastikan seluruh folder dimiliki oleh user deploy (mencegah 'Permission Denied' pada node_modules)
+sudo chown -R deploy:deploy /var/www/parang-ops
+
+# Install dependensi (JANGAN gunakan sudo saat npm install)
 npm install
 
 # Generate Prisma Client & Jalankan Migrasi Production

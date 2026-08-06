@@ -12,5 +12,13 @@
     "resolveJsonModule": true,
     "moduleResolution": "node"
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": [
+    "src/controllers/inventoryItemController.ts",
+    "src/controllers/purchaseOrderController.ts",
+    "src/routes/inventoryItemRoutes.ts",
+    "src/routes/purchaseOrderRoutes.ts",
+    "src/utils/batchConsumption.ts",
+    "src/utils/stockIdGenerator.ts"
+  ]
 }

@@ -1,4 +1,4 @@
-import { StockHealth } from "@prisma/client";
+export type StockHealth = "CRITICAL" | "LOW_STOCK" | "MONITORING" | "HEALTHY";
 
 /**
  * DEFAULT_MULTIPLIERS mirrors the spec exactly: critical/low/monitoring
