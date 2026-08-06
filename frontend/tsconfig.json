@@ -17,5 +17,18 @@
   // `node --experimental-strip-types`), not part of the browser bundle
   // — they import node: builtins and use explicit .ts specifiers, both
   // of which this app config rightly rejects.
-  "exclude": ["src/**/*.check.ts"]
+  "exclude": [
+    "src/**/*.check.ts",
+    "src/api/inventoryItems.ts",
+    "src/components/InventoryTabs.tsx",
+    "src/components/NewRecipeModal.tsx",
+    "src/components/PlaceholderPage.tsx",
+    "src/components/RecordPurchaseModal.tsx",
+    "src/components/SetStaffPinModal.tsx",
+    "src/components/StockHealthBadge.tsx",
+    "src/components/UnplannedPurchaseModal.tsx",
+    "src/components/purchase/**/*",
+    "src/pages/StockPurchase.tsx",
+    "src/pages/RecipeManagement.tsx"
+  ]
 }

@@ -151,8 +151,9 @@ pm2 start dist/server.js --name "parang-ops-backend"
 # Simpan daftar proses PM2
 pm2 save
 
-# Konfigurasi PM2 auto-restart saat reboot (jalankan perintah yang dimunculkan jika baru pertama kali)
-sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u deploy --hp /home/deploy
+# Konfigurasi PM2 auto-restart saat reboot
+pm2 startup
+# (Jalankan perintah sudo yang dimunculkan oleh PM2 di layar terminal Anda)
 ```
 
 Verifikasi status backend:
@@ -169,10 +170,12 @@ curl http://localhost:4000/health
 ```bash
 cd /var/www/parang-ops/frontend
 
-# Install dependensi
-npm install
+# Pastikan hak akses folder dimiliki user deploy & executable pada node_modules
+sudo chown -R deploy:deploy /var/www/parang-ops
+chmod -R +x /var/www/parang-ops/frontend/node_modules/.bin 2>/dev/null || true
 
-# Build static bundle
+# Install dependensi & build static bundle
+npm install
 npm run build
 ```
 Hasil build akan berada di `/var/www/parang-ops/frontend/dist`.
